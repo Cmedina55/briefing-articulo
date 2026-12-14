@@ -52,6 +52,78 @@ Fórmula y ejemplos en `introduccion.md`. Resumen:
 - Definiciones («¿Qué es…?») en una caja de nota destacada (ver `formatos-cms.md`), una frase que se pueda citar sola.
 - Comparaciones (fases, tipos, opciones, precios) en **tabla**. Pasos, síntomas, hábitos en **lista**.
 
+## Ejemplos de encabezados
+
+Ejemplos reales de un clúster de caries dental. Úsalos como patrón para cualquier tema.
+
+### H2 como dudas del lector, no como títulos de informe
+
+| Mal | Bien |
+|---|---|
+| Diagnóstico de la caries incipiente | ¿Cómo saber si tienes una caries pequeña? |
+| Opciones terapéuticas | ¿Cómo se trata una caries leve? |
+| Estudio previo antes de poner un implante dental | ¿Qué te hacen antes de poner un implante dental? |
+| Prevención de la caries | ¿Cómo evitar que una caries leve avance? |
+
+### H2 sin dos puntos
+
+| Mal | Bien |
+|---|---|
+| Tratamiento: opciones según la fase | ¿Cómo se trata una caries leve? |
+| Caries leve: ¿duele? | ¿Duele una caries leve? |
+
+### Comprobación de cada H2 en su propia SERP
+
+| H2 propuesto | Lo que sale en Google | Veredicto |
+|---|---|---|
+| ¿Una caries leve se puede curar sin empaste? | Guías de caries inicial que hablan de remineralizar | **Misma intención:** se queda |
+| Tratamiento del flemón dental | Protocolos de antibióticos para profesionales | **Otra intención:** no va en encabezados |
+| ¿Cuándo ir a urgencias por un flemón? | Páginas de urgencias dentales genéricas | **Otra intención:** va como párrafo de signos de alarma |
+| ¿Qué es la caries? (en el artículo de caries leve) | Las mismas URLs que el artículo hermano de caries | **Es del hermano:** una frase con enlace a su guía |
+
+### H2 de menos a más
+
+Artículo «caries leve»:
+1. ¿Qué es una caries leve?
+2. ¿Cómo saber si tienes una caries pequeña?
+3. ¿Una caries leve se puede curar sin empaste?
+4. ¿Cómo se trata una caries leve? *(resuelve el dolor principal)*
+5. ¿Qué pasa si no se trata una caries leve?
+6. ¿Cómo evitar que una caries leve avance?
+7. Si tienes una caries leve, en [Marca] te la revisamos en [Barrio] *(final: keyword + marca + localidad)*
+
+### Primer párrafo del H2
+
+- **Sin H3, responde en la primera frase:** «¿Y duele una caries leve? Lo normal es que no. **El esmalte no tiene terminaciones nerviosas**, así que mientras la caries no pasa de ahí no avisa.»
+- **Con H3, los presenta:** «El dentista elige el tratamiento según **si el esmalte está intacto o ya tiene un pequeño hueco**. Estas son las tres opciones habituales:»
+
+### H3 con el mismo criterio dentro de un H2
+
+**Bien, todos opciones** (H2 «¿Cómo se trata una caries leve?»):
+- Flúor y control, si todavía es una mancha
+- Selladores, si la caries está en los surcos
+- Un empaste pequeño, si ya hay hueco
+
+**Bien, todos pasos en orden** (H2 «¿Cómo es la operación para colocar un implante?»):
+- Primero, la anestesia local
+- Después, se coloca el implante en el hueso
+- Por último, se cierra la encía
+
+**Mal, mezclados** en el mismo H2:
+- Flúor y control *(opción)*
+- ¿Duele el empaste? *(duda: va como párrafo dentro de su opción)*
+- Cuánto cuesta *(precio: va al cierre o a la landing)*
+
+### Un H2 con un solo H3 (mal)
+
+Si un H2 solo tiene «Si notas un agujero en la muela», hay dos salidas:
+- Añadir otro H3 del mismo criterio, como «Si la muela está picada pero no duele».
+- Quitar el H3 y dejar el contenido en párrafos.
+
+### Subtema menor, a H3 o párrafo y no a H2
+
+En «caries leve», el top trata «¿duele?» dentro del texto, pero pocas páginas lo ponen como encabezado. Por eso no tiene H2 propio y va como párrafo dentro de «¿Cómo saber si tienes una caries pequeña?».
+
 ## Caja de CTA intermedia
 
 Una caja a mitad del artículo, después del H2 que resuelve el dolor principal (normalmente «cómo se trata»):
