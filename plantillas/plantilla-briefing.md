@@ -1,4 +1,4 @@
-# Briefing · {Keyword} (artículo nuevo)
+# Briefing - {Keyword} (artículo nuevo)
 
 **Cliente:** {Cliente}
 **Fecha:** {DD/MM/AAAA}
@@ -62,10 +62,16 @@ Calculados frente a {fondo}; repeticiones orientativas para {N} palabras.
 |---|---|---|---|
 | {término} | {n} | {n} | {H2} |
 
-## 5. Datos del cliente
+## 5. Datos del cliente y aporte propio
 
 - {Datos confirmados: precios, servicios, horarios, ubicación.}
 - **Sin dato:** {lo que falta y no se pondrá hasta que lo confirmen.}
+
+**Aporte propio** (mínimo 3, ver `referencias/aporte-propio.md`): lo que el top no tiene.
+
+| Aporte | Tipo | Origen | Dónde va |
+|---|---|---|---|
+| {aporte} | {experiencia / dato propio / pregunta escondida / tabla propia / criterio / desmentido} | {memoria del cliente, PAA, GSC…} | {H2 n} |
 
 ## 6. Metadatos
 
@@ -79,16 +85,20 @@ Calculados frente a {fondo}; repeticiones orientativas para {N} palabras.
 
 ## 7. Estructura ({n} H2 más el final)
 
-### Introducción (2 párrafos)
-1. **Dolor y keyword.**
-2. **Qué vas a encontrar** y respuesta directa.
+### Introducción (2 párrafos, fórmula de `referencias/introduccion.md`)
+1. **Dolor y keyword:** {borrador de la primera frase}.
+2. **Qué vas a encontrar y respuesta corta:** {la respuesta corta en una frase}.
 
-### H2 1 · {pregunta del lector, sin dos puntos}
-- **Primer párrafo:** {responde directo / introduce los H3}.
-- {contenido, H3 si hay profundidad, tabla o lista}
+### H2 1 - {pregunta del lector, sin dos puntos}
+- **Keyword o término TF-IDF:** {…}
+- **Primer párrafo:** {responde directo en 40-60 palabras / introduce los H3}.
+- {contenido: H3 si hay profundidad, tabla o lista, caja de definición, aporte propio}
 
-### H2 final · {keyword + marca + localidad}
-**Exactamente 3 párrafos:** conclusión, cierre de marca y llamada a la acción con botón real, hacia {URL}.
+### Caja de CTA intermedia (después del H2 {n})
+**Título:** {¿pregunta?} **Texto:** {qué hace la marca}. **Botón:** {copy} → {URL del cliente}.
+
+### H2 final - {keyword + marca + localidad}
+**Exactamente 3 párrafos:** conclusión, cierre de marca y llamada a la acción con botón real, hacia {URL}. {Mapa sí/no.}
 
 ## 8. Enlazado interno
 

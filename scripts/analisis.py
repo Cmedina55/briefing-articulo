@@ -2,10 +2,11 @@
 y términos TF-IDF del top frente al fondo.
 
 Uso:
-  python3 analisis.py CARPETA_DATOS/corpus.json subtemas.json [--palabras 2000]
+  python3 analisis.py CARPETA_DATOS/corpus.json subtemas.json [--palabras 2000] [--json CARPETA_DATOS/tfidf.json]
 
 subtemas.json: {"Nombre del subtema": "regex", ...}, escrito a mano tras leer encabezados.txt.
 --palabras: extensión prevista del artículo, para orientar las repeticiones de cada término.
+--json: guarda mediana, cobertura y términos para revisar.py y auditar.py.
 
 Lectura: un subtema con encabezado propio en ~la mitad del top o más pide H2; con texto pero pocos encabezados, H3 o párrafo.
 """
@@ -13,6 +14,9 @@ import collections, json, math, re, statistics, sys
 
 args = sys.argv[1:]
 palabras_obj = None
+salida = None
+if "--json" in args:
+    i = args.index("--json"); salida = args[i + 1]; del args[i:i + 2]
 if "--palabras" in args:
     i = args.index("--palabras"); palabras_obj = int(args[i + 1]); del args[i:i + 2]
 c = json.load(open(args[0], encoding="utf-8"))
@@ -22,7 +26,7 @@ top = [r for r in c["top"] if "texto" in r and r["palabras"] > 200 and not (r["u
 fondo = [r for r in c["fondo"] if "texto" in r]
 pal = [r["palabras"] for r in top]
 print(f"Páginas con texto: {len(top)} ({', '.join(r['dominio'] for r in top)})")
-print(f"Palabras: mediana {statistics.median(pal):.0f}, rango {min(pal)}-{max(pal)} · fondo: {len(fondo)} páginas")
+print(f"Palabras: mediana {statistics.median(pal):.0f}, rango {min(pal)}-{max(pal)} | fondo: {len(fondo)} páginas")
 print(f"\n{'Subtema':40} texto / encabezado")
 filas = []
 for k, rx in SUB.items():
@@ -73,6 +77,15 @@ for g, n in df_top.items():
     por_mil = tf / tot * 1000
     res.append((tf * idf, g, n, por_mil))
 res.sort(reverse=True)
-print(f"\nTF-IDF (término · páginas del top · repeticiones por 1.000 palabras{' · para ' + str(palabras_obj) if palabras_obj else ''})")
-print("; ".join(f"{g} ({n} · {r:.1f}{' · ' + str(round(r * palabras_obj / 1000)) if palabras_obj else ''})" for s, g, n, r in res[:70]))
+print(f"\nTF-IDF (término: páginas del top / repeticiones por 1.000 palabras{' / para ' + str(palabras_obj) if palabras_obj else ''})")
+print("; ".join(f"{g} ({n} / {r:.1f}{' / ' + str(round(r * palabras_obj / 1000)) if palabras_obj else ''})" for s, g, n, r in res[:70]))
+med = statistics.median(pal)
+print(f"\nExtensión objetivo: {round(med * 0.9, -1):.0f}-{round(med * 1.3, -1):.0f} palabras (mediana {med:.0f})")
+print("H2 propio: subtemas con encabezado en ~la mitad del top o más; con texto pero pocos encabezados, H3 o párrafo.")
+if salida:
+    json.dump({"mediana": round(med), "palabras_objetivo": palabras_obj, "paginas": len(top),
+               "cobertura": [{"subtema": k, "texto": t_, "encabezado": h} for h, t_, k in filas],
+               "terminos": [{"termino": g, "paginas": n, "por_mil": round(r, 2)} for s, g, n, r in res[:80]]},
+              open(salida, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("Guardado en", salida)
 print("\nQuitar del TF-IDF lo que sea navegación, marca o ciudad de la competencia (cita, clínica, Madrid, leer más…).")

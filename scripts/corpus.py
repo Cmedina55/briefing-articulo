@@ -75,7 +75,7 @@ with open(os.path.join(datos, "encabezados.txt"), "w", encoding="utf-8") as f:
     for r in res_top:
         if "texto" not in r:
             continue
-        f.write(f"## {r['dominio']} · {r['palabras']} palabras · {r['url']}\n")
+        f.write(f"## {r['dominio']} - {r['palabras']} palabras - {r['url']}\n")
         for t, x in r["headings"]:
             if t in ("h1", "h2", "h3") and x:
                 f.write(f"   {t} {x[:120]}\n")

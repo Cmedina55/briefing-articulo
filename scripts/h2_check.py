@@ -38,7 +38,7 @@ S = Serps(cfg.get("cache") or os.path.join(os.path.dirname(os.path.abspath(cfgp)
 main = set().union(*[urls(S.get(k)) for k in cfg["principal"]])
 tema = re.compile(cfg["tema"], re.I)
 herm = {n: {"u": set().union(*[urls(S.get(k)) for k in h["kws"]]), "t": re.compile(h["tema"], re.I)} for n, h in cfg.get("hermanos", {}).items()}
-print("búsqueda".ljust(46), "URLs princ.", "títulos tema", " | ".join(f"{n}: URLs · títulos" for n in herm))
+print("búsqueda".ljust(46), "URLs princ.", "títulos tema", " | ".join(f"{n}: URLs / títulos" for n in herm))
 for h, qs in cfg["h2"].items():
     print("—", h)
     for q in qs:
@@ -46,7 +46,7 @@ for h, qs in cfg["h2"].items():
         org = [o for o in s["organic"][:10] if not any(x in o["link"] for x in SOCIALES)]
         u = urls(s)
         t_main = sum(1 for o in org if tema.search(o.get("title") or ""))
-        extra = " | ".join(f"{len(u & v['u'])}/10 · {sum(1 for o in org if v['t'].search(o.get('title') or ''))}/{len(org)}" for v in herm.values())
+        extra = " | ".join(f"{len(u & v['u'])}/10 / {sum(1 for o in org if v['t'].search(o.get('title') or ''))}/{len(org)}" for v in herm.values())
         print(f"  {q[:44]:44} {len(u & main):>5}/10 {t_main:>7}/{len(org)}   {extra}")
         if ver_titulos:
             for o in s["organic"][:10]:

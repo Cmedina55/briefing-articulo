@@ -1,0 +1,12 @@
+{"serps_dirs": [],
+ "principal": ["caries leve", "caries pequeña"],
+ "tema": "leve|peque|inicial|incipiente",
+ "hermanos": {"caries": {"kws": ["caries"], "tema": "^caries|qu[eé] es la caries"},
+              "muela picada": {"kws": ["muela picada"], "tema": "picad"},
+              "empastes": {"kws": ["empastes"], "tema": "empast"}},
+ "h2": {"H2 1 qué es": ["que es una caries leve", "caries incipiente"],
+        "H2 2 cómo saber": ["como saber si tengo una caries leve", "como se ve una caries pequeña"],
+        "H2 3 se cura sola": ["una caries leve se puede curar", "se puede revertir una caries"],
+        "H2 4 tratamiento": ["como se trata una caries leve"],
+        "H2 5 si no se trata": ["que pasa si no trato una caries leve"],
+        "H2 6 prevención": ["como evitar que una caries avance"]}}
